@@ -1,4 +1,4 @@
-# Tapline Skills
+# Tapline Playbooks
 
 Agent skills built on the [Tapline](https://tapline.sh/?utm_source=agent_skills&utm_medium=referral&utm_campaign=developer_acquisition&utm_content=readme) API. Tapline returns structured JSON from LinkedIn, Indeed, Google Maps, news and web search, YouTube, TikTok, Instagram and more.
 
