@@ -1,0 +1,14 @@
+{
+  "name": "tapline-skills",
+  "displayName": "Tapline Skills",
+  "description": "Agent skills built on the Tapline API. intent-radar finds companies with buying signals now: openings, moves, expansions, hiring, funding and launches, with the date, source and decision-maker.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Tapline",
+    "url": "https://tapline.sh/?utm_source=agent_skills&utm_medium=referral&utm_campaign=developer_acquisition&utm_content=claude_plugin_manifest"
+  },
+  "homepage": "https://tapline.sh/?utm_source=agent_skills&utm_medium=referral&utm_campaign=developer_acquisition&utm_content=claude_plugin_manifest",
+  "repository": "https://github.com/TaplineData/skills",
+  "license": "MIT",
+  "skills": "./skills"
+}
