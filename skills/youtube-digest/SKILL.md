@@ -1,6 +1,6 @@
 ---
 name: youtube-digest
-description: Use when the user wants to know what was said in YouTube videos without watching them. Digests the new uploads of the channels the user follows, once or on a daily or weekly schedule, summarizes one video, or studies many videos on a topic. Can keep only what is said about one focus topic. Returns per-video notes with timestamped quotes and the themes that repeat across videos. Also reads TikTok and LinkedIn video transcripts.
+description: Use when the user wants to know what was said in YouTube videos without watching them. Digests the new uploads of the channels the user follows, once or on a daily or weekly schedule, summarizes one video, or studies many videos on a topic. Can keep only what is said about one focus topic. Returns per-video notes with timestamped quotes and the themes that repeat across videos.
 license: MIT
 compatibility: Any agent that can run curl and jq with network access to api.tapline.sh. Needs the TAPLINE_API_KEY environment variable. A transcript the user pastes needs no key.
 allowed-tools: Bash Read Write WebFetch
@@ -41,7 +41,7 @@ curl -sS -G "https://api.tapline.sh/v1/youtube/videos/dQw4w9WgXcQ/subtitles" \
   -o sub_dQw4w9WgXcQ.json
 ```
 
-A `401` means the key is missing or wrong. A `402` means the account is out of credits. A `422` means the ID or URL is wrong, and it costs nothing. A `5xx` error costs nothing: wait a few seconds and retry once. A YouTube video with no captions still costs its credits, so do not retry it. A TikTok or LinkedIn video with no captions costs nothing. Interactive API docs: [tapline.sh/docs](https://tapline.sh/docs?utm_source=agent_skills&utm_medium=referral&utm_campaign=developer_acquisition&utm_content=youtube-digest).
+A `401` means the key is missing or wrong. A `402` means the account is out of credits. A `422` means the ID or URL is wrong, and it costs nothing. A `5xx` error costs nothing: wait a few seconds and retry once. A video with no captions still costs its credits, so do not retry it. Interactive API docs: [tapline.sh/docs](https://tapline.sh/docs?utm_source=agent_skills&utm_medium=referral&utm_campaign=developer_acquisition&utm_content=youtube-digest).
 
 ## Pick the job
 
@@ -79,20 +79,15 @@ When no user is present, as in a scheduled run, stop when the budget is spent. W
 
 ## Get the transcript
 
-| Platform | Call | Credits | Read |
-|---|---|---:|---|
-| YouTube | `/v1/youtube/videos/{video_id}/subtitles?subtitle_format=srt&fallback_languages=*` | 2 | `transcript`, `language`, `is_auto_generated`, `metadata.title`, `metadata.chapters` |
-| TikTok | `/v1/tiktok/video/transcript?url=` | 1 | `segments[]` with `start_ms` and `end_ms` |
-| LinkedIn video post | `/v1/linkedin/post/transcript?url=` | 1 | `transcript` (plain text, no timestamps: cite the post URL instead) |
+Call `/v1/youtube/videos/{video_id}/subtitles?subtitle_format=srt&fallback_languages=*` (2 credits). Read `transcript`, `language`, `is_auto_generated`, `metadata.title` and `metadata.chapters`.
 
 - **Keep transcripts out of your context.** A 30-minute video is about 60 KB of SRT. Read it in parts, for example with `jq -r .transcript sub_<id>.json`, and join the cues into sentences before you quote.
 - **Language.** Without `language`, the API asks for English. On a non-English video, YouTube can then serve an auto-translated English track. Ask for the language the creator speaks, for example `language=pt` with `fallback_languages=*`. If `metadata.title` is in a different language from the transcript, the track is a translation: fetch the creator's language, or write "(translated captions)" next to each quote. Translate quotes only when the user asks, and keep the original next to the translation.
 - **Auto captions.** `is_auto_generated: true` means machine captions. Names, numbers and jargon can be wrong. Mark a quote "(auto captions)" when it carries a number or a name.
 - **Titles and chapters.** Use `metadata.title` in the notes: the channel list can show a different title. `metadata.chapters` gives the creator's own sections. Use them as the outline of the notes when they exist.
-- **TikTok and LinkedIn** transcripts do not give the title, author or views. Leave these blank, or use the ones the user gave.
-- **Other platforms**, podcasts and webinars: Tapline has no transcript for them. Ask the user to paste one.
+- **Videos on other sites**, podcasts and webinars: ask the user to paste a transcript.
 
-A YouTube `404` from `/subtitles` means no captions, or the video is not available. Write "no transcript" in its row. Do not summarize it from the title or description.
+A `404` from `/subtitles` means no captions, or the video is not available. Write "no transcript" in its row. Do not summarize it from the title or description.
 
 ## Take notes
 
