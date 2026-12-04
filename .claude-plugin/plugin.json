@@ -1,6 +1,6 @@
 {
-  "name": "tapline-skills",
-  "displayName": "Tapline Skills",
+  "name": "playbooks",
+  "displayName": "Tapline Playbooks",
   "description": "Agent skills built on the Tapline API. intent-radar finds companies with buying signals now, with the date, source and decision-maker. youtube-digest turns the new uploads of YouTube channels into notes with timestamped quotes.",
   "version": "1.1.0",
   "author": {

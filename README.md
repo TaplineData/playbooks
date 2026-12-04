@@ -21,7 +21,7 @@ npx skills add TaplineData/playbooks
 
 ```bash
 claude plugin marketplace add TaplineData/playbooks
-claude plugin install tapline-skills@tapline
+claude plugin install playbooks@tapline
 ```
 
 **Manual install.** Copy a folder from `skills/` to your agent's skills folder:
