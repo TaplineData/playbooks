@@ -7,7 +7,7 @@ Agent skills built on the [Tapline](https://tapline.sh/?utm_source=agent_skills&
 | Skill | Use it to | Output |
 |---|---|---|
 | [`intent-radar`](skills/intent-radar/) | Find companies with buying signals now. Local mode: businesses in a city that just opened, moved, expanded, renovated, changed owner or started hiring for the work you sell. B2B mode: companies that just raised funding, launched a product or posted jobs that need your offer. | Prioritized leads with the event, date, source and decision-maker, as Markdown and CSV |
-| [`youtube-digest`](skills/youtube-digest/) | Read YouTube videos instead of watching them. Digest the new uploads of the channels you follow, once or every day or week, summarize one video, or study many videos on a topic. Optionally keep only what is said about one focus. | Notes per video with linked timestamps and quotes, and the themes across videos, as Markdown and CSV |
+| [`youtube-digest`](skills/youtube-digest/) | Read YouTube videos instead of watching them. Digest the new uploads of the channels you follow, once or every day or week, summarize one video, or ask about any topic and get an answer from the best videos on it. Optionally keep only what is said about one focus. | Notes per video with linked timestamps and quotes, and the themes across videos, as Markdown and CSV |
 
 ## Install
 
@@ -53,6 +53,10 @@ We sell a social-media data API. Find US and UK startups that raised funding or 
 
 ```text
 Give me a digest of @Fireship and @TwoMinutePapers for the last 7 days. Focus on anything about AI.
+```
+
+```text
+What should a small SaaS company do about post-quantum encryption right now? Use YouTube videos from the last 3 months.
 ```
 
 ## Credits
