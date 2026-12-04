@@ -127,17 +127,17 @@ The user asks about a topic, or asks a question. Find the best videos on it, rea
    - the exact term
    - the term with "explained"
    - the problem it solves, in plain words
-   - the term with "interview" or "review"
+   - the term with `duration=over_20_min`, to find deep dives
    - one search for the other side: "<term> problems" or "<term> vs <rival>"
 
-   Add `upload_date` when the user gives a time window or the topic is news. Add `sort=view_count` to one search to find the best-known videos.
+   `upload_date` takes only `last_hour`, `today`, `this_week`, `this_month` or `this_year`. For another window, such as 3 months, use the next larger value and drop older videos yourself. Search results give the video ID in `id`, and ages as "1d ago" or "4w ago".
 3. **Screen on the search results.** This costs nothing. Drop:
    - videos under 3 minutes (`duration` under 180) and `live_status` `is_live` or `is_upcoming`
    - reaction, clip and reupload channels, and titles that repeat another result
-   - news-headline titles from channels with almost no views: many are generated
+   - news-headline titles from channels with almost no views: many are generated. Keep videos over 20 minutes and videos under 2 days old, which have had no time to get views
 
    Keep at most 2 videos per channel. `channel_is_verified` is often empty, so do not rely on it.
-4. **Pick 8 videos:** the 2 most-viewed, 2–3 of the newest, 2–3 long deep dives (over 20 minutes, interviews or practitioners) and 1 from the other side. Use views only to break ties: a popular video is not always the best answer.
+4. **Pick 8 videos that answer the question:** 3–4 long deep dives from practitioners, 2–3 that explain the basics, and 1 from the other side. Use views only to break ties: during a news cycle the most-viewed videos are often news clips with no advice. When one event fills the results, spread the picks across the window and say so in the briefing.
 5. **Show the shortlist** with one line on why each video was picked, and the estimate. Wait for the user only when the estimate is over their budget.
 6. **Read the transcripts.** A video that turns out to be off topic goes to "Filter notes" with the reason. Take the next candidate if the budget allows. Report the coverage, for example "6 of 8 on topic".
 7. **Write by sub-question, not by video.** Count how many videos support each point. Mark a speaker who sells the product as "(vendor)".
