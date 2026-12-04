@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "tapline-skills",
-      "description": "Agent skills built on the Tapline API. intent-radar finds companies with buying signals now: openings, moves, expansions, hiring, funding and launches, with the date, source and decision-maker.",
+      "description": "Agent skills built on the Tapline API. intent-radar finds companies with buying signals now, with the date, source and decision-maker. youtube-digest turns the new uploads of YouTube channels into notes with timestamped quotes.",
       "source": "./"
     }
   ]

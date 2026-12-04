@@ -8,7 +8,7 @@ metadata:
   author: Tapline
   version: "1.0.0"
   homepage: https://tapline.sh/?utm_source=agent_skills&utm_medium=referral&utm_campaign=developer_acquisition&utm_content=intent-radar
-  repository: https://github.com/TaplineData/skills
+  repository: https://github.com/TaplineData/playbooks
   openclaw:
     requires:
       env:
