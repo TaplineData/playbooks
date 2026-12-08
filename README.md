@@ -44,7 +44,7 @@ Get a key at [tapline.sh](https://tapline.sh/sign-up?utm_source=agent_skills&utm
 ## Example prompts
 
 ```text
-I run a commercial cleaning company in Austin, TX. Find businesses within 25 miles that are hiring cleaners in-house, with the decision-maker.
+I run a commercial signage company in Denver, CO. Find businesses within 25 miles that opened, moved or rebranded in the last 30 days, with the decision-maker.
 ```
 
 ```text

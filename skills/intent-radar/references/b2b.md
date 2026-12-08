@@ -16,6 +16,8 @@ Outside the US, set `country` on Brave (`gb`, `ca`, `de`…), `region` on DuckDu
 
 ## Workflow
 
+Collect events for each chosen trigger with the sources that [triggers.md](triggers.md) gives and the endpoints above. Steps 1 to 3 are the recipes for the usual B2B triggers. For any other trigger, send one news or web query per trigger with the segment and the region.
+
 1. **Collect hiring events.** Search LinkedIn jobs with keywords that name the data or the work, not only a title: for a social data API, `web scraping`, `TikTok data`, `influencer data`, `social listening`, `creator analytics`. Generic titles such as `data engineer` return mostly unrelated jobs.
    - Open each job with `/v1/linkedin/job` before you count it. Keep it only when the description names the need, such as scraping, enrichment or data collection. A title alone is not a signal.
    - Drop posts by recruiters and staffing platforms for their clients. Signs: the role has nothing to do with the company's product, or the company posts more roles than its headcount supports.
@@ -28,9 +30,5 @@ Outside the US, set `country` on Brave (`gb`, `ca`, `de`…), `region` on DuckDu
    - Do not drop on size. Take the size of the parent group, not a sub-brand.
 6. **Date the event:** the job's `postedDate`, the article's publication date or the post date.
 7. **Find the decision-maker** with the steps in SKILL.md. Buyer titles for a data API: founder, CEO, CTO, head of engineering, head of data, head of growth or GTM engineering, VP revenue operations. At a large company, find the person who owns the function the job post sits in.
-8. **Propose an angle** for the event type, label it inferred:
-   - **Funding:** "You will build the data layer next; skip the scraper maintenance."
-   - **Launch:** "The new product needs data at scale; here is the cost per record."
-   - **Hiring:** "Ship the pipeline while the seat is open."
-   - **Competitor customer:** "Same data, lower cost per call."
+8. **Propose an angle** for each event, label it inferred: one sentence that ties the event to the offer, for example "You will build the data layer next; skip the scraper maintenance" after a funding round.
 9. **Set the priority and write the files** as SKILL.md describes.
