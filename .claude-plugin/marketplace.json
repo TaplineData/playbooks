@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "playbooks",
-      "description": "Agent skills built on the Tapline API. intent-radar finds companies with buying signals now, with the date, source and decision-maker. youtube-digest turns the new uploads of YouTube channels into notes with timestamped quotes.",
+      "description": "Agent skills built on the Tapline API. intent-radar finds companies with buying signals now, with the date, source and decision-maker. local-business-leads finds Google Maps businesses with a gap your offer fills. outlier-post-finder shows which posts of an account beat its normal and why. influencer-prospecting finds creators in a niche at any size, from nano to mega. youtube-digest turns the new uploads of YouTube channels into notes with timestamped quotes.",
       "source": "./"
     }
   ]
