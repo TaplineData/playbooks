@@ -1,8 +1,8 @@
 {
   "name": "playbooks",
   "displayName": "Tapline Playbooks",
-  "description": "Agent skills built on the Tapline API. intent-radar finds companies with buying signals now, with the date, source and decision-maker. youtube-digest turns the new uploads of YouTube channels into notes with timestamped quotes.",
-  "version": "1.1.0",
+  "description": "Agent skills built on the Tapline API. intent-radar finds companies with buying signals now, with the date, source and decision-maker. local-business-leads finds Google Maps businesses with a gap your offer fills. outlier-post-finder shows which posts of an account beat its normal and why. influencer-prospecting finds creators in a niche at any size, from nano to mega. youtube-digest turns the new uploads of YouTube channels into notes with timestamped quotes.",
+  "version": "1.2.0",
   "author": {
     "name": "Tapline",
     "url": "https://tapline.sh/?utm_source=agent_skills&utm_medium=referral&utm_campaign=developer_acquisition&utm_content=claude_plugin_manifest"
